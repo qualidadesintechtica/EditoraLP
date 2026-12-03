@@ -1,110 +1,70 @@
 'use strict';
+const data = window.EDITORIAL_DATA;
+const email = data.brand.email;
+const node = (tag, text) => { const element = document.createElement(tag); element.textContent = text; return element; };
+const safeUrl = value => { try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null; } catch { return null; } };
 
-const email = 'editorasintechtica@animaeducacao.com.br';
-const menuButton = document.querySelector('.menu-toggle');
-const menu = document.getElementById('menu');
-const closeMenu = () => {
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Abrir menu');
-  menu.classList.remove('is-open');
-};
-menuButton.addEventListener('click', () => {
-  const opened = menuButton.getAttribute('aria-expanded') !== 'true';
-  menuButton.setAttribute('aria-expanded', String(opened));
-  menuButton.setAttribute('aria-label', opened ? 'Fechar menu' : 'Abrir menu');
-  menu.classList.toggle('is-open', opened);
+const toggle = document.querySelector('.nav-toggle');
+const navigation = document.getElementById('navegacao');
+function closeMenu() {
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', 'Abrir menu');
+  navigation.classList.remove('is-open');
+}
+toggle.addEventListener('click', () => {
+  const open = toggle.getAttribute('aria-expanded') !== 'true';
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  navigation.classList.toggle('is-open', open);
 });
-menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-window.matchMedia('(min-width: 641px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+window.matchMedia('(min-width:641px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
 document.getElementById('year').textContent = String(new Date().getFullYear());
 
-const projectDialog = document.getElementById('project-dialog');
-const privacyDialog = document.getElementById('privacy-dialog');
-const projectInfo = {
-  "floresce": {
-    "title": "Educação que FLORESCE",
-    "subtitle": "Ciência da Felicidade, Aprendizagem e Transformação no Ensino Superior",
-    "category": "Obra de estreia · Educação",
-    "description": [
-      "A Editora SINTECHTICA inicia suas atividades com a publicação do livro Educação que FLORESCE: Ciência da Felicidade, Aprendizagem e Transformação no Ensino Superior.",
-      "Este livro registra e analisa o início da construção da Ciência da Felicidade no Ecossistema Ânima, articulando fundamentos científicos, escolhas institucionais e experiências educacionais. Ao longo de dez capítulos, diferentes autores e autoras examinam como bem-estar, aprendizagem, pertencimento, inclusão, desenvolvimento humano e permanência estudantil podem dialogar com uma concepção de educação superior comprometida com o florescimento."
-    ]
-  },
-  "taxonomia": {
-    "title": "Taxonomia da Neuroaprendizagem",
-    "category": "Em produção · Aprendizagem",
-    "description": [
-      "Em produção."
-    ]
-  }
-};
+const bookDialog = document.getElementById('book-dialog');
 function openDialog(dialog) { dialog.showModal(); document.body.classList.add('no-scroll'); }
-document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
-  const project = projectInfo[button.dataset.project];
-  document.getElementById('dialog-title').textContent = project.title;
-  const subtitle = document.getElementById('dialog-subtitle');
-  subtitle.textContent = project.subtitle || '';
-  subtitle.hidden = !project.subtitle;
-  document.getElementById('dialog-category').textContent = project.category;
-  document.getElementById('dialog-description').replaceChildren(...project.description.map(text => {
-    const paragraph = document.createElement('p');
-    paragraph.textContent = text;
-    return paragraph;
-  }));
-  document.getElementById('dialog-contact').dataset.projectTitle = project.subtitle ? `${project.title}: ${project.subtitle}` : project.title;
-  openDialog(projectDialog);
-}));
 document.querySelectorAll('dialog').forEach(dialog => {
-  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.modal-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => document.body.classList.remove('no-scroll'));
   dialog.addEventListener('click', event => {
-    if (event.target === dialog) {
-      const box = dialog.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
-    }
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
 });
-document.getElementById('privacy-button').addEventListener('click', () => openDialog(privacyDialog));
-document.getElementById('dialog-contact').addEventListener('click', event => {
-  event.preventDefault();
-  document.getElementById('interest').value = 'obras';
-  document.getElementById('message').value = `Olá! Gostaria de receber informações sobre o projeto ${event.currentTarget.dataset.projectTitle}.`;
-  projectDialog.close();
-  document.getElementById('contato').scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-  document.getElementById('name').focus({preventScroll: true});
-});
-document.querySelectorAll('[data-interest]').forEach(link => link.addEventListener('click', () => {
-  document.getElementById('interest').value = link.dataset.interest;
-}));
+function showBook(id) {
+  const book = data.books[id];
+  if (!book) return;
+  document.getElementById('book-status').textContent = book.status;
+  document.getElementById('book-title').textContent = book.title;
+  const subtitle = document.getElementById('book-subtitle');
+  subtitle.textContent = book.subtitle || '';
+  subtitle.hidden = !book.subtitle;
+  document.getElementById('book-summary').replaceChildren(node('p', book.summaryLP));
+  const access = document.getElementById('book-access');
+  const url = safeUrl(book.accessUrl);
+  access.hidden = !url;
+  if (url) { access.href = url; access.target = '_blank'; access.rel = 'noopener noreferrer'; access.textContent = book.accessPlatform ? `Acessar no ${book.accessPlatform}` : 'Acessar a obra'; }
+  else access.removeAttribute('href');
+  document.getElementById('book-contact').href = `mailto:${email}?subject=${encodeURIComponent(`Informações sobre ${book.title}`)}`;
+  openDialog(bookDialog);
+}
+document.querySelectorAll('[data-book]').forEach(button => button.addEventListener('click', () => showBook(button.dataset.book)));
+document.getElementById('privacy-button').addEventListener('click', () => openDialog(document.getElementById('privacy-dialog')));
+
+// Show only confirmed institutional information; do not expose empty fields.
+const registry = data.registration;
+const entries = [];
+if (registry.cnpj) entries.push(['CNPJ', registry.cnpj]);
+if (registry.cblConfirmed === true) entries.push(['Câmara Brasileira do Livro (CBL)', 'Cadastro confirmado']);
+if (registry.abecConfirmed === true) entries.push(['Associação Brasileira de Editores Científicos (ABEC Brasil)', 'Cadastro confirmado']);
+const registration = document.getElementById('registration-data');
+registration.hidden = !entries.length;
+registration.replaceChildren(...entries.map(([label, value]) => { const row = document.createElement('div'); row.append(node('dt', label), node('dd', value)); return row; }));
 
 document.getElementById('copy-email').addEventListener('click', async () => {
-  const status = document.getElementById('copy-status');
-  try {
-    await navigator.clipboard.writeText(email);
-    status.textContent = 'E-mail copiado.';
-  } catch {
-    status.textContent = `Selecione e copie o endereço: ${email}`;
-  }
+  const output = document.getElementById('copy-status');
+  try { await navigator.clipboard.writeText(email); output.textContent = 'E-mail copiado.'; }
+  catch { output.textContent = `Selecione e copie o endereço: ${email}`; }
 });
-
-document.getElementById('contact-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const nameInput = document.getElementById('name');
-  const messageInput = document.getElementById('message');
-  nameInput.setCustomValidity(nameInput.value.trim() ? '' : 'Informe seu nome.');
-  messageInput.setCustomValidity(messageInput.value.trim().length >= 10 ? '' : 'Escreva uma mensagem com pelo menos 10 caracteres.');
-  if (!event.currentTarget.reportValidity()) return;
-  const select = document.getElementById('interest');
-  const subject = `[Editora Sintechtica] ${select.options[select.selectedIndex].text}`;
-  const body = `Olá, equipe da Editora Sintechtica!\n\nMeu nome é ${nameInput.value.trim()}.\n\n${messageInput.value.trim()}\n\nAtenciosamente,\n${nameInput.value.trim()}`;
-  const uri = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  const status = document.getElementById('form-status');
-  status.replaceChildren(document.createTextNode('Mensagem preparada. Revise e envie no seu aplicativo de e-mail. Se ele não abrir, '));
-  const retry = document.createElement('a');
-  retry.href = uri;
-  retry.textContent = 'clique aqui';
-  status.append(retry, document.createTextNode(` ou escreva para ${email}.`));
-  window.location.href = uri;
-});
-['name', 'message'].forEach(id => document.getElementById(id).addEventListener('input', event => event.target.setCustomValidity('')));
