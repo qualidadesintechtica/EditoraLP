@@ -1,5 +1,4 @@
-/* Conteúdo conforme obs page editora.docx, revisão de 04/12/2026.
-   Preencha apenas os campos cadastrais e bibliográficos corretos. */
+/* Conteúdo editorial e apresentação do livro fornecidos pela equipe. */
 window.EDITORIAL_DATA = {
   "brand": {
     "name": "Editora Sintechtica",
@@ -54,8 +53,8 @@ window.EDITORIAL_DATA = {
   "books": {
     "floresce": {
       "id": "floresce",
-      "title": "Educação que FLORESCE",
-      "subtitle": "Ciência da Felicidade, Aprendizagem e Transformação no Ensino Superior",
+      "title": "EDUCAÇÃO QUE FLORESCE",
+      "subtitle": "Ciência da Felicidade, aprendizagem e transformação no ensino superior",
       "category": "institucionais",
       "status": "Obra de estreia",
       "synopsis": [
@@ -63,15 +62,33 @@ window.EDITORIAL_DATA = {
         "Este livro registra e analisa o início da construção da Ciência da Felicidade no Ecossistema Ânima, articulando fundamentos científicos, escolhas institucionais e experiências educacionais. Ao longo de dez capítulos, diferentes autores e autoras examinam como bem-estar, aprendizagem, pertencimento, inclusão, desenvolvimento humano e permanência estudantil podem dialogar com uma concepção de educação superior comprometida com o florescimento."
       ],
       "authors": [],
-      "organizers": [],
-      "year": null,
+      "organizers": [
+        "Maria Eugênia da Costa Machado",
+        "Welder Rodrigo Vicente"
+      ],
+      "year": "2026",
       "edition": null,
       "isbn": null,
       "doi": null,
       "bibliographicIdentification": null,
       "formats": [],
       "accessUrl": null,
-      "accessPlatform": null
+      "accessPlatform": null,
+      "institution": "Ecossistema Ânima",
+      "cover": "assets/capa-educacao-que-floresce.webp",
+      "reservedTitle": "ESPAÇO RESERVADO À EDITORA",
+      "reservedText": "A ficha catalográfica definitiva, o ISBN, a classificação bibliográfica, os créditos editoriais, os dados de edição e demais informações técnicas serão inseridos pela equipe responsável pela publicação.",
+      "reservedNote": "Este espaço foi mantido intencionalmente sem preenchimento para evitar a inclusão de dados editoriais não validados.",
+      "presentation": [
+        "Há histórias que começam com uma decisão estratégica. Outras, com uma pergunta capaz de deslocar o nosso olhar. A história que este livro registra nasce desses dois movimentos: da escolha de colocar o desenvolvimento humano no centro da experiência educacional e da coragem de perguntar que condições uma instituição pode criar para que as pessoas aprendam, pertençam, se desenvolvam e floresçam.",
+        "No Ecossistema Ânima, transformar o país pela educação de qualidade significa compreender a educação para além da transmissão de conhecimentos. Educar é ampliar possibilidades, formar autonomia, construir vínculos e preparar pessoas para um futuro que ainda não conhecemos inteiramente. Foi nesse horizonte que a Ciência da Felicidade começou a ganhar forma entre nós: não como promessa de felicidade permanente, mas como um campo de conhecimento capaz de aproximar evidências científicas, aprendizagem, bem-estar e responsabilidade institucional.",
+        "A criação do Núcleo de Ciência da Felicidade representou um passo decisivo nessa trajetória. Inquietações, experiências e iniciativas passaram a compor uma agenda articulada, sustentada por princípios, governança e compromisso ético. Seu Manifesto traduziu essa intenção em direção: compreender o bem-estar em relação com aprendizagem, pertencimento, permanência, inclusão e desenvolvimento humano. Florescer, nessa perspectiva, não é viver sem dificuldades, mas encontrar condições, recursos e relações para atravessá-las com sentido e apoio.",
+        "Este livro preserva a memória desse começo enquanto ele ainda está sendo construído. Seus dez capítulos percorrem os fundamentos e desafios da Ciência da Felicidade na educação superior, a origem do Núcleo e o Índice de Felicidade Discente como instrumento de escuta e produção responsável de evidências. Avançam pelo currículo, pela autonomia e pelo sentido da aprendizagem; pela formação docente, presença pedagógica e educação digital; e chegam ao cotidiano dos estudantes, no qual bem-estar, pertencimento, permanência e redes de cuidado se tornam experiências concretas.",
+        "A obra também afirma que não existe florescimento sem inclusão e equidade, nem educação transformadora sem segurança psicológica, participação e reconhecimento das diferenças. Por isso, conecta protagonismo estudantil, projeto de vida, carreira, extensão e relações com a comunidade. E, porque boas intenções precisam encontrar evidências, aborda o uso responsável de dados, Business Intelligence e avaliação de impacto, transformando informação em aprendizagem institucional e aprendizagem em ação.",
+        "Uma contribuição essencial destas páginas está em não apresentar uma história concluída. Os primeiros resultados convivem com limites, perguntas e escolhas que ainda precisam amadurecer. Pesquisa, inovação e avaliação contínua são parte do compromisso de seguir aprendendo. Uma organização educacional coerente com seu propósito reconhece o que ainda não sabe e cria condições para aprender, desaprender e construir novamente.",
+        "Educação é uma das formas mais potentes de ampliar futuros. E futuros melhores não são produzidos apenas por grandes declarações: começam nas decisões que tomamos hoje, na qualidade das relações que construímos e na capacidade de transformar propósito em prática. Ao registrar o início da Ciência da Felicidade no Ecossistema Ânima, este livro documenta uma escolha coletiva: compreender que qualidade acadêmica e desenvolvimento humano podem — e devem — caminhar juntos.",
+        "Que esta obra seja memória e convite. Memória das pessoas que tiveram a coragem de começar; convite para que estudantes, educadores, pesquisadores e lideranças continuem fazendo perguntas, produzindo evidências e cocriando uma educação na qual aprender também possa significar pertencer, encontrar sentido e florescer."
+      ]
     },
     "taxonomia": {
       "id": "taxonomia",

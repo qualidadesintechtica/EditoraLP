@@ -1,72 +1,47 @@
-EDITORA SINTECHTICA · ÂNIMA EDUCAÇÃO
-LANDING PAGE — VERSÃO 4.1 | 04/12/2026
+EDITORA SINTECHTICA — LANDING PAGE ATUALIZADA
+Atualização: 04/12/2026
 
-Esta versão incorpora à própria LP todos os blocos solicitados no arquivo
-obs page editora.docx, incluindo textos integrais, governança, catálogo,
-linhas editoriais, formatos, orientações para autores e fichas das obras.
+COMO ABRIR E PUBLICAR
+1. Extraia o ZIP. O conteúdo está dentro da pasta EditoraLP.
+2. Abra index.html no navegador para conferir a página.
+3. Na hospedagem, envie o conteúdo de EditoraLP para a pasta de publicação.
+   Preserve a pasta assets e os nomes dos arquivos.
+4. Configure index.html como documento inicial e habilite HTTPS.
 
-COMO PUBLICAR
+O site é estático: não precisa de instalação de dependências, compilação ou
+banco de dados. Os caminhos relativos permitem publicação em subpasta.
 
-1. Extraia o ZIP e abra a pasta EditoraLP.
-2. Envie index.html, styles.css, dados-editoriais.js, app.js e assets/ para
-   a pasta de publicação da hospedagem, preservando a organização.
-3. index.html deve ficar diretamente na pasta publicada.
-4. Configure domínio e HTTPS na hospedagem e confira a página.
+ARQUIVOS
+- index.html: estrutura e textos da página.
+- styles.css: identidade visual, fonte e adaptação para celular.
+- app.js: menu, catálogo, detalhes das obras e preparação de e-mail.
+- dados-editoriais.js: textos institucionais e informações das obras.
+- assets/: capa enviada, fontes locais, licença e ícone.
 
-O site é estático: não exige build, Node.js, banco de dados ou dependências.
-Funciona na raiz do domínio e em subpastas. Guarde uma cópia da instalação
-atual antes de substituí-la. Inclua dados-editoriais.js na atualização.
-Os arquivos de documentação não precisam ser publicados.
+ALTERAÇÕES INCLUÍDAS
+- Identidade visual da versão anexada preservada: roxo, creme, verde e rosa.
+- Tipografia dos textos da página unificada em Nunito Sans.
+- Informações e ajustes do arquivo OBS incorporados.
+- Capa de Educação que Floresce substituída pela imagem enviada, sem recorte.
+- Clique na capa abre os organizadores, ano, espaço editorial reservado e
+  apresentação completa fornecida, com oito parágrafos.
+- Janela de leitura com rolagem, fechamento acessível e tecla Escape.
+- Catálogo organizado em quatro linhas editoriais.
 
-DADOS QUE O DOCUMENTO DEIXA EM ABERTO
-
-Os respectivos campos estão visíveis, com indicação de atualização:
-- Nome completo, apresentação acadêmica/profissional, Lattes e ORCID da
-  editora-chefe. O nome parcial fornecido é Prof.ª Ivonete.
-- Nomes completos e currículos Lattes dos integrantes do Conselho Editorial.
-- CNPJ, apresentado como XXXX no documento original.
-- Autoria, organização, ano, edição, ISBN, DOI, identificação bibliográfica,
-  formatos efetivamente disponíveis e URLs oficiais das obras.
-
-Os cadastros na Câmara Brasileira do Livro (CBL) e na Associação Brasileira
-de Editores Científicos (ABEC Brasil) aparecem conforme a informação do OBS.
-Nenhum CNPJ, perfil acadêmico, ISBN, DOI ou link de obra foi inventado.
-
-COMO COMPLETAR OS CAMPOS
-
-Edite dados-editoriais.js em um editor com suporte a UTF-8.
-- chief: name, fullNameConfirmed, bio, lattes e orcid.
-- council: lista de objetos com name e lattes.
-- registration: cnpj, cblConfirmed e abecConfirmed.
-- books: title, subtitle, authors, organizers, year, edition, isbn, doi,
-  bibliographicIdentification, synopsis, formats, accessUrl e accessPlatform.
-
-Use URLs completas com https:// para os perfis e canais oficiais.
-Quando accessUrl estiver preenchido, o botão de acesso à obra será exibido.
-Para e-books, indique a página direta no RUNA; para artigos e revistas,
-a página correspondente no portal de periódicos. Preserve os identificadores.
-Título e apresentação dos cards também podem ser editados em index.html.
+CONTEÚDO EDITORIAL
+ISBN, ficha catalográfica e créditos técnicos de Educação que Floresce
+permanecem reservados à editora, conforme solicitado. Dados institucionais
+ainda não fornecidos aparecem como pendentes ou em atualização.
+Taxonomia da Neuroaprendizagem mantém a capa ilustrativa e o status em produção.
+A tipografia incorporada à imagem original da capa foi preservada.
 
 CONTATO
-
 E-mail: editorasintechtica@animaeducacao.com.br
-O formulário prepara a mensagem no aplicativo de e-mail do visitante, que
-revisa e envia. Não há envio automático, gravação em banco, anexos ou protocolo.
-Para alterar o contato, atualize dados-editoriais.js e index.html.
+O formulário prepara uma mensagem no aplicativo de e-mail do visitante.
+O envio depende da confirmação do visitante nesse aplicativo.
+Não há armazenamento de mensagens nem envio automático pelo servidor.
 
-IDENTIDADE VISUAL
-
-Tipografia unificada em Nunito Sans em todos os textos da página, incluindo
-títulos, menus, botões, campos, fichas e composições ilustrativas.
-Tamanhos e pesos preservam a hierarquia de leitura.
-Logotipos e paleta foram preservados.
-Ânima Educação acompanha a identificação da Editora Sintechtica.
-As capas são estudos visuais identificados como ilustrativos no catálogo.
-Preserve assets/FONT-LICENSE.txt junto às fontes locais.
-
-VERIFICAÇÃO
-
-Textos do documento, âncoras, arquivos, IDs, categorias e sintaxe JavaScript
-conferidos. Menu móvel, categorias, fichas, privacidade e validação de campos
-conferidos. Apresentação revisada em computador, celular e tablet.
-Nenhuma mensagem foi enviada durante a verificação.
+EDIÇÃO
+Altere os textos principais em index.html e os dados das obras em
+dados-editoriais.js. Preserve ids, classes e atributos usados pelo JavaScript.
+Ao redistribuir as fontes, mantenha assets/FONT-LICENSE.txt junto aos arquivos.

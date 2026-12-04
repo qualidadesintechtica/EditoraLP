@@ -2,37 +2,33 @@
 const data = window.EDITORIAL_DATA;
 const email = data.brand.email;
 const brand = `${data.brand.name} · ${data.brand.institution}`;
-const node = (tag, text, className) => { const e = document.createElement(tag); e.textContent = text; if (className) e.className = className; return e; };
-function safeUrl(value) { if (!value) return null; try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) ? url.href : null; } catch { return null; } }
-function externalLink(label, value) { const url = safeUrl(value); if (!url) return null; const a = node('a', label); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
-
-const toggle = document.querySelector('.nav-toggle');
-const navigation = document.getElementById('navegacao');
-function closeMenu() { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Abrir menu'); navigation.classList.remove('is-open'); }
-toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); navigation.classList.toggle('is-open', open); });
-navigation.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-window.matchMedia('(min-width:641px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
+const node = (tag, text, className) => { const element = document.createElement(tag); if (text !== undefined) element.textContent = text; if (className) element.className = className; return element; };
+function safeUrl(value) { try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null; } catch { return null; } }
+function externalLink(label, value) { const url = safeUrl(value); if (!url) return null; const link = node('a', label); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; return link; }
+const menuButton = document.querySelector('.menu-toggle');
+const menu = document.getElementById('menu');
+function closeMenu() { menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Abrir menu'); menu.classList.remove('is-open'); }
+menuButton.addEventListener('click', () => { const opened = menuButton.getAttribute('aria-expanded') !== 'true'; menuButton.setAttribute('aria-expanded', String(opened)); menuButton.setAttribute('aria-label', opened ? 'Fechar menu' : 'Abrir menu'); menu.classList.toggle('is-open', opened); });
+menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+window.matchMedia('(min-width:641px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
 document.getElementById('year').textContent = String(new Date().getFullYear());
-document.getElementById('about-copy').replaceChildren(...data.about.map(t => node('p', t)));
-
 const chief = data.chief;
 document.getElementById('chief-name').textContent = chief.name || 'Editoria-chefe';
 document.getElementById('chief-bio').textContent = chief.bio || 'Apresentação acadêmica e profissional em atualização.';
-document.getElementById('chief-links').replaceChildren(externalLink('Currículo Lattes', chief.lattes) || node('span', 'Currículo Lattes: em atualização', 'unavailable-link'), externalLink('ORCID', chief.orcid) || node('span', 'ORCID: em atualização', 'unavailable-link'));
-const chiefPending = document.getElementById('chief-pending'); chiefPending.hidden = !!chief.fullNameConfirmed; chiefPending.textContent = chief.fullNameConfirmed ? '' : 'Nome completo em atualização.';
-document.getElementById('council-members').replaceChildren(...data.council.map(member => { const li = node('li', member.name); const a = externalLink('Currículo Lattes', member.lattes); if (a) li.append(a); return li; }));
+document.getElementById('chief-links').replaceChildren(externalLink('Currículo Lattes', chief.lattes) || node('span', 'Currículo Lattes: em atualização'), externalLink('ORCID', chief.orcid) || node('span', 'ORCID: em atualização'));
+document.getElementById('chief-pending').textContent = chief.fullNameConfirmed ? '' : 'Nome completo em atualização.';
+document.getElementById('council-members').replaceChildren(...data.council.map(member => { const li = node('li', member.name); const link = externalLink('Currículo Lattes', member.lattes); if (link) li.append(link); return li; }));
 document.getElementById('council-pending').textContent = data.council.length ? '' : 'Nomes completos dos integrantes e links do Currículo Lattes em atualização.';
-document.getElementById('editorial-lines').replaceChildren(...data.lines.map(line => { const article = document.createElement('article'); article.className = 'editorial-line'; article.append(node('h4', line.name), node('p', line.description)); return article; }));
-
+document.getElementById('footer-cnpj').textContent = `CNPJ: ${data.registration.cnpj || 'em atualização'}`;
 const tabs = [...document.querySelectorAll('[role="tab"][data-category]')];
 function selectCategory(id, focus = false) {
-  const line = data.lines.find(line => line.id === id); if (!line) return;
+  const line = data.lines.find(item => item.id === id); if (!line) return;
   tabs.forEach(tab => { const active = tab.dataset.category === id; tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1; if (active && focus) tab.focus(); });
   document.getElementById('catalog-panel').setAttribute('aria-labelledby', `tab-${id}`);
   document.getElementById('category-title').textContent = line.name;
   document.getElementById('category-description').textContent = line.description;
-  const cards = [...document.querySelectorAll('.catalog-book[data-category]')]; const hasBooks = cards.some(card => card.dataset.category === id);
+  const cards = [...document.querySelectorAll('.project-card[data-category]')]; const hasBooks = cards.some(card => card.dataset.category === id);
   cards.forEach(card => { card.hidden = card.dataset.category !== id; });
   document.getElementById('catalog-books').hidden = !hasBooks;
   document.getElementById('category-empty').hidden = hasBooks;
@@ -40,56 +36,58 @@ function selectCategory(id, focus = false) {
 }
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => selectCategory(tab.dataset.category));
-  tab.addEventListener('keydown', e => { let next; if (e.key === 'ArrowRight') next = (index + 1) % tabs.length; if (e.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length; if (e.key === 'Home') next = 0; if (e.key === 'End') next = tabs.length - 1; if (next !== undefined) { e.preventDefault(); selectCategory(tabs[next].dataset.category, true); } });
+  tab.addEventListener('keydown', event => { let next; if (event.key === 'ArrowRight') next = (index + 1) % tabs.length; if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length; if (event.key === 'Home') next = 0; if (event.key === 'End') next = tabs.length - 1; if (next !== undefined) { event.preventDefault(); selectCategory(tabs[next].dataset.category, true); } });
 });
 selectCategory('institucionais');
-
-const bookDialog = document.getElementById('book-dialog');
+const projectDialog = document.getElementById('project-dialog');
 const privacyDialog = document.getElementById('privacy-dialog');
 function openDialog(dialog) { dialog.showModal(); document.body.classList.add('no-scroll'); }
-document.querySelectorAll('dialog').forEach(dialog => {
-  dialog.querySelector('.modal-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => document.body.classList.remove('no-scroll'));
-  dialog.addEventListener('click', e => { if (e.target !== dialog) return; const b = dialog.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) dialog.close(); });
-});
-function names(value) { if (!Array.isArray(value) || !value.length) return 'Em atualização'; const list = value.map(item => typeof item === 'string' ? item : item.name || '').filter(Boolean); return list.length ? list.join('; ') : 'Em atualização'; }
-function field(label, value) { const group = document.createElement('div'); group.append(node('dt', label), node('dd', value === null || value === undefined || value === '' ? 'Em atualização' : String(value))); return group; }
-function showBook(id) {
+function section(title) { const element = node('section', undefined, 'work-section'); element.append(node('h3', title)); return element; }
+function recordField(label, value) { const group = node('div'); group.append(node('dt', label), node('dd', value || 'Em atualização')); return group; }
+function names(items) { return items && items.length ? items.map(item => typeof item === 'string' ? item : item.name).join('; ') : null; }
+function showWork(id) {
   const book = data.books[id]; if (!book) return;
-  document.getElementById('book-status').textContent = book.status;
-  document.getElementById('book-title').textContent = book.title;
-  const subtitle = document.getElementById('book-subtitle'); subtitle.textContent = book.subtitle || 'Subtítulo não informado.'; subtitle.hidden = false;
-  const fields = [['Autores', names(book.authors)], ['Organizadores', names(book.organizers)], ['Ano', book.year], ['Edição', book.edition], ['ISBN', book.isbn], ['DOI', book.doi || 'Não informado'], ['Identificação bibliográfica', book.bibliographicIdentification]];
-  document.getElementById('book-bibliography').replaceChildren(...fields.map(([k, v]) => field(k, v)));
-  document.getElementById('book-synopsis').replaceChildren(...book.synopsis.map(t => node('p', t)));
-  document.getElementById('book-formats').textContent = book.formats.length ? book.formats.join(' · ') : 'Informações em atualização.';
-  const access = document.getElementById('book-access'); const url = safeUrl(book.accessUrl); access.hidden = !url;
-  if (url) { access.href = url; access.target = '_blank'; access.rel = 'noopener noreferrer'; access.textContent = book.accessPlatform ? `Acessar no ${book.accessPlatform}` : 'Acessar a obra'; } else access.removeAttribute('href');
-  document.getElementById('book-access-note').textContent = url ? 'Consulte a obra no canal oficial indicado abaixo.' : book.status === 'Em produção' ? 'Obra em produção. O acesso será informado conforme sua disponibilização.' : 'Link oficial de acesso em atualização. Consulte a equipe editorial para informações.';
-  const fullTitle = [book.title, book.subtitle].filter(Boolean).join(': ');
-  document.getElementById('book-contact').href = `mailto:${email}?subject=${encodeURIComponent(`Informações sobre ${fullTitle}`)}`;
-  openDialog(bookDialog);
+  const content = document.getElementById('work-content');
+  const intro = node('div', undefined, book.cover ? 'work-title-grid' : 'work-intro');
+  if (book.cover) { const cover = node('img', undefined, 'work-cover'); cover.src = book.cover; cover.alt = `Capa de ${book.title}`; cover.width = 968; cover.height = 1451; intro.append(cover); }
+  const metadata = node('div'); const title = node('h2', book.title); title.id = 'dialog-title'; metadata.append(title);
+  if (book.subtitle) metadata.append(node('p', book.subtitle, 'work-subtitle'));
+  if (book.organizers.length) { const organizers = node('div', undefined, 'work-organizers'); organizers.append(node('strong', 'Organizadores')); book.organizers.forEach(name => organizers.append(node('p', typeof name === 'string' ? name : name.name))); metadata.append(organizers); }
+  if (book.institution || book.year) { const imprint = node('div', undefined, 'work-imprint'); if (book.institution) imprint.append(node('p', book.institution)); if (book.year) imprint.append(node('p', String(book.year))); metadata.append(imprint); }
+  intro.append(metadata); const parts = [intro];
+  if (book.reservedText) {
+    const reserved = section('FICHA CATALOGRÁFICA E CRÉDITOS EDITORIAIS');
+    reserved.append(node('p', book.reservedTitle, 'reserved-label'), node('p', book.reservedText), node('p', book.reservedNote, 'reserved-note'));
+    const presentation = section('APRESENTAÇÃO'); presentation.classList.add('work-presentation'); book.presentation.forEach(paragraph => presentation.append(node('p', paragraph))); parts.push(reserved, presentation);
+  } else {
+    const bibliography = section('Identificação bibliográfica'); const fields = node('dl', undefined, 'work-record');
+    [['Autores', names(book.authors)], ['Organizadores', names(book.organizers)], ['Ano', book.year], ['Edição', book.edition], ['ISBN', book.isbn], ['DOI', book.doi || 'Não informado'], ['Identificação bibliográfica', book.bibliographicIdentification], ['Formatos disponíveis', names(book.formats)]].forEach(([label, value]) => fields.append(recordField(label, value)));
+    bibliography.append(fields); const synopsis = section('Sinopse'); book.synopsis.forEach(paragraph => synopsis.append(node('p', paragraph))); parts.push(bibliography, synopsis, node('p', 'A capa desta obra é um estudo visual ilustrativo.', 'pending-note'));
+  }
+  const url = safeUrl(book.accessUrl); const access = node('div', undefined, 'work-access');
+  if (url) access.append(externalLink(book.accessPlatform ? `Acessar no ${book.accessPlatform}` : 'Acessar a obra', url));
+  else access.append(node('p', 'O link oficial de acesso será informado conforme a disponibilização da obra. Canais previstos no catálogo: RUNA para e-books e portal de periódicos para artigos e revistas.'));
+  parts.push(access); content.replaceChildren(...parts);
+  document.getElementById('dialog-contact').dataset.projectTitle = book.title;
+  openDialog(projectDialog); projectDialog.scrollTop = 0;
 }
-document.querySelectorAll('[data-book]').forEach(button => button.addEventListener('click', () => showBook(button.dataset.book)));
-document.getElementById('privacy-button').addEventListener('click', () => openDialog(privacyDialog));
-
-const registry = data.registration;
-const status = v => v === true ? 'Cadastrada' : v === false ? 'Não cadastrada' : 'Em atualização';
-document.getElementById('registration-data').replaceChildren(field('CNPJ', registry.cnpj), field('Câmara Brasileira do Livro (CBL)', status(registry.cblConfirmed)), field('Associação Brasileira de Editores Científicos (ABEC Brasil)', status(registry.abecConfirmed)));
-const imprint = document.querySelector('.footer-info > div > p');
-if (registry.cblConfirmed === true && registry.abecConfirmed === true) {
-  imprint.textContent = 'A Editora Sintechtica é selo editorial da Ânima Educação, cadastrada na Câmara Brasileira do Livro (CBL) e na Associação Brasileira de Editores Científicos (ABEC Brasil).';
-}
-
-document.getElementById('copy-email').addEventListener('click', async () => { const output = document.getElementById('copy-status'); try { await navigator.clipboard.writeText(email); output.textContent = 'E-mail copiado.'; } catch { output.textContent = `Selecione e copie o endereço: ${email}`; } });
-const form = document.getElementById('contact-form');
-form.addEventListener('submit', e => {
-  e.preventDefault(); const name = document.getElementById('name'); const message = document.getElementById('message');
-  name.setCustomValidity(name.value.trim() ? '' : 'Informe seu nome.'); message.setCustomValidity(message.value.trim().length >= 10 ? '' : 'Escreva uma mensagem com pelo menos 10 caracteres.');
-  if (!form.reportValidity()) return;
-  const interest = document.getElementById('interest'); const subject = `[${brand}] ${interest.options[interest.selectedIndex].text}`;
-  const body = `Olá, equipe da ${brand}!\n\nMeu nome é ${name.value.trim()}.\n\n${message.value.trim()}\n\nAtenciosamente,\n${name.value.trim()}`;
-  const uri = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; const link = node('a', 'abrir a mensagem preparada'); link.href = uri;
-  document.getElementById('form-status').replaceChildren(document.createTextNode('Mensagem preparada. Revise e envie no seu aplicativo de e-mail. Se ele não abrir, tente '), link, document.createTextNode(` ou escreva para ${email}.`)); window.location.href = uri;
+document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => showWork(button.dataset.project)));
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => document.body.classList.remove('no-scroll'));
+  dialog.addEventListener('click', event => { if (event.target !== dialog) return; const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); });
 });
-['name', 'message'].forEach(id => document.getElementById(id).addEventListener('input', e => e.target.setCustomValidity('')));
+document.getElementById('privacy-button').addEventListener('click', () => openDialog(privacyDialog));
+document.getElementById('dialog-contact').addEventListener('click', event => {
+  event.preventDefault(); document.getElementById('interest').value = 'obras'; document.getElementById('message').value = `Olá! Gostaria de receber informações sobre a obra ${event.currentTarget.dataset.projectTitle}.`;
+  projectDialog.close(); document.getElementById('contato').scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'}); document.getElementById('name').focus({preventScroll: true});
+});
+document.querySelectorAll('[data-interest]').forEach(link => link.addEventListener('click', () => { document.getElementById('interest').value = link.dataset.interest; }));
+document.getElementById('copy-email').addEventListener('click', async () => { const status = document.getElementById('copy-status'); try { await navigator.clipboard.writeText(email); status.textContent = 'E-mail copiado.'; } catch { status.textContent = `Selecione e copie o endereço: ${email}`; } });
+document.getElementById('contact-form').addEventListener('submit', event => {
+  event.preventDefault(); const name = document.getElementById('name'); const message = document.getElementById('message');
+  name.setCustomValidity(name.value.trim() ? '' : 'Informe seu nome.'); message.setCustomValidity(message.value.trim().length >= 10 ? '' : 'Escreva uma mensagem com pelo menos 10 caracteres.'); if (!event.currentTarget.reportValidity()) return;
+  const select = document.getElementById('interest'); const subject = `[${brand}] ${select.options[select.selectedIndex].text}`; const body = `Olá, equipe da ${brand}!\n\nMeu nome é ${name.value.trim()}.\n\n${message.value.trim()}\n\nAtenciosamente,\n${name.value.trim()}`;
+  const uri = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; const status = document.getElementById('form-status'); status.replaceChildren(document.createTextNode('Mensagem preparada. Revise e envie no seu aplicativo de e-mail. Se ele não abrir, ')); const retry = node('a', 'abra a mensagem preparada'); retry.href = uri; status.append(retry, document.createTextNode(` ou escreva para ${email}.`)); window.location.href = uri;
+});
+['name', 'message'].forEach(id => document.getElementById(id).addEventListener('input', event => event.target.setCustomValidity('')));
