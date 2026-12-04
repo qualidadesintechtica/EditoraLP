@@ -21,6 +21,8 @@ ARQUIVOS
 ALTERAÇÕES INCLUÍDAS
 - Identidade visual da versão anexada preservada: roxo, creme, verde e rosa.
 - Todos os textos, menus, botões, formulários e janelas usam Nunito Sans.
+- Parágrafos de Quem somos com o mesmo tamanho, cor, peso e espaçamento.
+- Capa de Educação que Floresce com o mesmo efeito de livro e animação da Taxonomia.
 - Trechos em itálico padronizados em estilo normal, com a hierarquia de
   títulos, tamanhos e negritos preservada.
 - Informações e ajustes do arquivo OBS incorporados.
