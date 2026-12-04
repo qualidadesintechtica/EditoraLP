@@ -20,7 +20,9 @@ ARQUIVOS
 
 ALTERAÇÕES INCLUÍDAS
 - Identidade visual da versão anexada preservada: roxo, creme, verde e rosa.
-- Tipografia dos textos da página unificada em Nunito Sans.
+- Todos os textos, menus, botões, formulários e janelas usam Nunito Sans.
+- Trechos em itálico padronizados em estilo normal, com a hierarquia de
+  títulos, tamanhos e negritos preservada.
 - Informações e ajustes do arquivo OBS incorporados.
 - Capa de Educação que Floresce substituída pela imagem enviada, sem recorte.
 - Clique na capa abre os organizadores, ano, espaço editorial reservado e
