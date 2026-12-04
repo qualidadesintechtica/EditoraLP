@@ -1,4 +1,5 @@
-/* Preencha apenas dados confirmados. Campos sem informação não são exibidos na LP. */
+/* Conteúdo conforme obs page editora.docx, revisão de 04/12/2026.
+   Preencha apenas os campos cadastrais e bibliográficos corretos. */
 window.EDITORIAL_DATA = {
   "brand": {
     "name": "Editora Sintechtica",
@@ -6,7 +7,7 @@ window.EDITORIAL_DATA = {
     "email": "editorasintechtica@animaeducacao.com.br"
   },
   "about": [
-    "A Editora Sintechtica, selo editorial do Ecossistema Ânima (Ânima Educação), vinculada à Vice-Presidência Acadêmica (VPA), foi instituída em 2026 com o propósito de valorizar, organizar e disseminar a produção intelectual, acadêmica, científica e educacional.",
+    "A Editora Sintechtica, da Ânima Educação, selo editorial do Ecossistema Ânima, vinculada à Vice-Presidência Acadêmica (VPA), foi instituída em 2026 com o propósito de valorizar, organizar e disseminar a produção intelectual, acadêmica, científica e educacional.",
     "Como uma editora acadêmica nativamente digital, atua na integração entre ciência, tecnologia, inovação e educação, desenvolvendo novas possibilidades de produção, publicação e circulação do conhecimento.",
     "Sua atuação contempla a publicação de livros institucionais, obras didáticas, produções acadêmico-científicas, revistas e periódicos, orientada pelo rigor editorial, pela integridade científica e pelo compromisso com a ampliação do acesso ao conhecimento.",
     "Ao conectar autores, pesquisadores, educadores e leitores, a Editora Sintechtica, da Ânima Educação, busca contribuir para o desenvolvimento da educação e para a democratização do conhecimento."
@@ -21,8 +22,8 @@ window.EDITORIAL_DATA = {
   "council": [],
   "registration": {
     "cnpj": null,
-    "cblConfirmed": null,
-    "abecConfirmed": null
+    "cblConfirmed": true,
+    "abecConfirmed": true
   },
   "lines": [
     {
@@ -70,8 +71,7 @@ window.EDITORIAL_DATA = {
       "bibliographicIdentification": null,
       "formats": [],
       "accessUrl": null,
-      "accessPlatform": null,
-      "summaryLP": "A obra conecta Ciência da Felicidade, bem-estar e aprendizagem no ensino superior, reunindo fundamentos científicos e experiências educacionais do Ecossistema Ânima."
+      "accessPlatform": null
     },
     "taxonomia": {
       "id": "taxonomia",
@@ -91,8 +91,7 @@ window.EDITORIAL_DATA = {
       "bibliographicIdentification": null,
       "formats": [],
       "accessUrl": null,
-      "accessPlatform": null,
-      "summaryLP": "Projeto editorial em produção. Converse com a equipe para informações sobre a obra."
+      "accessPlatform": null
     }
   }
 };

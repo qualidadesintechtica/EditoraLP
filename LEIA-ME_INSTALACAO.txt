@@ -1,72 +1,69 @@
 EDITORA SINTECHTICA · ÂNIMA EDUCAÇÃO
-LANDING PAGE — VERSÃO 3.1 | 01/12/2026
+LANDING PAGE — VERSÃO 4.0 | 04/12/2026
 
-ESTRUTURA DO PACOTE
-
-EditoraLP/: arquivos da LP para publicação.
-Conteudo_para_o_site/: textos completos e dados editoriais preservados para
-as futuras páginas institucionais. Essa pasta é material de trabalho.
-
-A LP foi reduzida a abertura, apresentação, Nosso DNA, publicações em destaque,
-convite para autores e rodapé. Informações sem confirmação ficam ocultas.
-As obras abrem uma apresentação breve, sem ficha bibliográfica incompleta.
-Os textos de governança, diretrizes, ética, linhas editoriais e informações
-bibliográficas foram reservados para o site, na outra pasta do pacote.
+Esta versão incorpora à própria LP todos os blocos solicitados no arquivo
+obs page editora.docx, incluindo textos integrais, governança, catálogo,
+linhas editoriais, formatos, orientações para autores e fichas das obras.
 
 COMO PUBLICAR
 
 1. Extraia o ZIP e abra a pasta EditoraLP.
-2. Envie index.html, styles.css, app.js, dados-editoriais.js e assets/ para a
-   pasta destinada à página na hospedagem, preservando nomes e organização.
+2. Envie index.html, styles.css, dados-editoriais.js, app.js e assets/ para
+   a pasta de publicação da hospedagem, preservando a organização.
 3. index.html deve ficar diretamente na pasta publicada.
-4. Configure o domínio e HTTPS na hospedagem e confira o endereço.
+4. Configure domínio e HTTPS na hospedagem e confira a página.
 
-A LP é estática: não precisa de build, Node.js, banco de dados ou dependências.
-Funciona na raiz do domínio ou em uma subpasta. Guarde uma cópia da instalação
-atual antes de substituir seus arquivos. Inclua dados-editoriais.js no envio.
-O guia não precisa ser publicado. Não publique Conteudo_para_o_site junto da LP.
+O site é estático: não exige build, Node.js, banco de dados ou dependências.
+Funciona na raiz do domínio e em subpastas. Guarde uma cópia da instalação
+atual antes de substituí-la. Inclua dados-editoriais.js na atualização.
+Os arquivos de documentação não precisam ser publicados.
 
-TESTE LOCAL
+DADOS QUE O DOCUMENTO DEIXA EM ABERTO
 
-Após extrair o pacote, abra EditoraLP/index.html no navegador.
-Se já tiver Python, também pode executar na pasta EditoraLP:
-python -m http.server 8000
-Depois abra http://localhost:8000/. Python é opcional.
+Os respectivos campos estão visíveis, com indicação de atualização:
+- Nome completo, apresentação acadêmica/profissional, Lattes e ORCID da
+  editora-chefe. O nome parcial fornecido é Prof.ª Ivonete.
+- Nomes completos e currículos Lattes dos integrantes do Conselho Editorial.
+- CNPJ, apresentado como XXXX no documento original.
+- Autoria, organização, ano, edição, ISBN, DOI, identificação bibliográfica,
+  formatos efetivamente disponíveis e URLs oficiais das obras.
 
-EDIÇÃO
+Os cadastros na Câmara Brasileira do Livro (CBL) e na Associação Brasileira
+de Editores Científicos (ABEC Brasil) aparecem conforme a informação do OBS.
+Nenhum CNPJ, perfil acadêmico, ISBN, DOI ou link de obra foi inventado.
 
-- index.html: textos curtos, títulos, cards e contato visível.
-- dados-editoriais.js: resumos das obras (summaryLP), dados institucionais e
-  URLs oficiais. Use apenas informações confirmadas.
-- app.js: menu, apresentações das obras, privacidade e cópia de e-mail.
-- styles.css: identidade e adaptação aos tamanhos de tela.
-- assets/: logotipos Sintechtica, fontes e licença das fontes.
+COMO COMPLETAR OS CAMPOS
 
-Para oferecer acesso a uma obra, preencha accessUrl com sua URL oficial direta
-no RUNA ou portal correspondente e accessPlatform com o nome da plataforma.
-Quando não houver URL, a apresentação oferece contato com a equipe editorial.
-Nenhum link fictício ou página inicial de repositório foi usado como acesso.
+Edite dados-editoriais.js em um editor com suporte a UTF-8.
+- chief: name, fullNameConfirmed, bio, lattes e orcid.
+- council: lista de objetos com name e lattes.
+- registration: cnpj, cblConfirmed e abecConfirmed.
+- books: title, subtitle, authors, organizers, year, edition, isbn, doi,
+  bibliographicIdentification, synopsis, formats, accessUrl e accessPlatform.
 
-O rodapé mostra CNPJ apenas quando preenchido. CBL e ABEC Brasil aparecem
-somente com cblConfirmed e abecConfirmed iguais a true, respectivamente.
-Não aparecem campos com Em atualização ou registros não confirmados.
-Os dados completos preservados no JavaScript podem ser usados no futuro site;
-sua presença no arquivo não implica que estejam exibidos na LP.
+Use URLs completas com https:// para os perfis e canais oficiais.
+Quando accessUrl estiver preenchido, o botão de acesso à obra será exibido.
+Para e-books, indique a página direta no RUNA; para artigos e revistas,
+a página correspondente no portal de periódicos. Preserve os identificadores.
+Título e apresentação dos cards também podem ser editados em index.html.
 
-Os links de contato abrem o aplicativo de e-mail do visitante. Não há envio
-automático, formulário de submissão, protocolo, anexos, cadastro ou login.
+CONTATO
+
 E-mail: editorasintechtica@animaeducacao.com.br
-Para mudá-lo, atualize dados-editoriais.js e as ocorrências em index.html.
+O formulário prepara a mensagem no aplicativo de e-mail do visitante, que
+revisa e envia. Não há envio automático, gravação em banco, anexos ou protocolo.
+Para alterar o contato, atualize dados-editoriais.js e index.html.
 
-As capas são estudos visuais ilustrativos, identificados no catálogo.
-A obra Taxonomia da Neuroaprendizagem permanece Em produção.
-Logotipos Sintechtica, paleta e fontes foram preservados. Ânima Educação
-acompanha a marca em texto. Preserve assets/FONT-LICENSE.txt.
+IDENTIDADE VISUAL
 
-CONTEÚDO PARA O SITE
+Logotipos, paleta, fontes e composições ilustrativas foram preservados.
+Ânima Educação acompanha a identificação da Editora Sintechtica.
+As capas são estudos visuais identificados como ilustrativos no catálogo.
+Preserve assets/FONT-LICENSE.txt junto às fontes locais.
 
-CONTEUDO_PARA_O_SITE.md reúne o material completo e a distribuição sugerida:
-A editora, Catálogo e Para autores. dados-editoriais-completos.js preserva os
-dados estruturados da versão extensa. Não constituem um site já implementado.
-Nome completo e perfis da editora-chefe, Conselho Editorial, CNPJ, registros,
-autoria, ISBN, DOI, edição, formatos e URLs das obras dependem de confirmação.
+VERIFICAÇÃO
+
+Textos do documento, âncoras, arquivos, IDs, categorias e sintaxe JavaScript
+conferidos. Menu móvel, categorias, fichas, privacidade e validação de campos
+conferidos. Apresentação revisada em computador, celular e tablet.
+Nenhuma mensagem foi enviada durante a verificação.

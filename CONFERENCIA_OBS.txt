@@ -1,0 +1,25 @@
+CONFERÊNCIA DO ARQUIVO OBS — 04/12/2026
+
+IMPLEMENTADO NA LP
+
+1. Identificação conjunta Sintechtica e Ânima Educação.
+2. Três áreas principais: A editora, Catálogo e Para autores.
+3. Quem somos com os quatro parágrafos do documento.
+4. Nosso DNA com os textos completos e Protagonismo humano.
+5. Governança editorial sem fotos, com o título solicitado.
+6. Editora-chefe, apresentação acadêmica, Lattes e ORCID: campos presentes.
+7. Conselho Editorial com suas atribuições e espaço para nomes e Lattes.
+8. Pareceristas com revisão aberta, simples-cega e duplo-cega.
+9. Catálogo com as quatro categorias; três identificadas como Em breve.
+10. Explore nosso catálogo e Conhecimento que se transforma em obras.
+11. Quatro linhas editoriais com as definições completas.
+12. Distinção entre linha editorial e formato; EPUB, PDF e impresso.
+13. Explicação sobre a definição dos formatos de publicação.
+14. Diretrizes editoriais e ética/integridade com microtextos.
+15. Submissão de propostas e preparação de contato por e-mail.
+16. Fichas das obras com todos os campos solicitados.
+17. Campo de acesso oficial e referência a RUNA/portal de periódicos.
+18. Rodapé com vínculo Ânima, CBL e ABEC por extenso, além do campo CNPJ.
+
+Os campos sem dados no documento permanecem identificados como em atualização
+ou não informados. Consulte LEIA-ME_INSTALACAO.txt para preenchê-los.
