@@ -43,3 +43,6 @@ em,i,cite,dfn,var{font-style:normal}
 /* Todos os parágrafos de Quem somos seguem o mesmo padrão visual. */
 #quem-somos>p{font-family:var(--sans);font-size:1rem;font-weight:400;font-style:normal;line-height:1.85;color:var(--muted);letter-spacing:normal}
 @media(prefers-reduced-motion:reduce){.mini-book{transition:none}}
+
+/* Linhas editoriais apresentadas antes das categorias e dos livros. */
+.projects #linhas-editoriais{margin-top:0;margin-bottom:60px;padding-top:0;border-top:0}
