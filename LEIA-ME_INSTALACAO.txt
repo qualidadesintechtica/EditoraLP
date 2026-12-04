@@ -1,5 +1,5 @@
 EDITORA SINTECHTICA · ÂNIMA EDUCAÇÃO
-LANDING PAGE — VERSÃO 4.0 | 04/12/2026
+LANDING PAGE — VERSÃO 4.1 | 04/12/2026
 
 Esta versão incorpora à própria LP todos os blocos solicitados no arquivo
 obs page editora.docx, incluindo textos integrais, governança, catálogo,
@@ -56,7 +56,10 @@ Para alterar o contato, atualize dados-editoriais.js e index.html.
 
 IDENTIDADE VISUAL
 
-Logotipos, paleta, fontes e composições ilustrativas foram preservados.
+Tipografia unificada em Nunito Sans em todos os textos da página, incluindo
+títulos, menus, botões, campos, fichas e composições ilustrativas.
+Tamanhos e pesos preservam a hierarquia de leitura.
+Logotipos e paleta foram preservados.
 Ânima Educação acompanha a identificação da Editora Sintechtica.
 As capas são estudos visuais identificados como ilustrativos no catálogo.
 Preserve assets/FONT-LICENSE.txt junto às fontes locais.

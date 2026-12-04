@@ -23,3 +23,5 @@ IMPLEMENTADO NA LP
 
 Os campos sem dados no documento permanecem identificados como em atualização
 ou não informados. Consulte LEIA-ME_INSTALACAO.txt para preenchê-los.
+
+REVISÃO 4.1: textos padronizados em Nunito Sans. Conteúdo do OBS preservado.
