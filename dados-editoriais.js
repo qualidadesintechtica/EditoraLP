@@ -12,11 +12,11 @@ window.EDITORIAL_DATA = {
     "Ao conectar autores, pesquisadores, educadores e leitores, a Editora Sintechtica, da Ânima Educação, busca contribuir para o desenvolvimento da educação e para a democratização do conhecimento."
   ],
   "chief": {
-    "name": "Prof.ª Ivonete",
-    "fullNameConfirmed": false,
+    "name": "Prof.ª Ivonete Steinbach Garcia",
+    "fullNameConfirmed": true,
     "bio": null,
     "lattes": null,
-    "orcid": null
+    "orcid": "https://orcid.org/0009-0002-2819-0187"
   },
   "council": [],
   "registration": {
@@ -64,7 +64,9 @@ window.EDITORIAL_DATA = {
       "authors": [],
       "organizers": [
         "Maria Eugênia da Costa Machado",
-        "Welder Rodrigo Vicente"
+        "Welder Rodrigo Vicente",
+        "Amanda Gassenferth",
+        "Adriano Gonzales Pellim"
       ],
       "year": "2026",
       "edition": null,
@@ -75,7 +77,7 @@ window.EDITORIAL_DATA = {
       "accessUrl": null,
       "accessPlatform": null,
       "institution": "Ecossistema Ânima",
-      "cover": "assets/capa-educacao-que-floresce.webp",
+      "cover": "assets/capa-educacao-que-floresce-final.webp",
       "reservedTitle": "ESPAÇO RESERVADO À EDITORA",
       "reservedText": "A ficha catalográfica definitiva, o ISBN, a classificação bibliográfica, os créditos editoriais, os dados de edição e demais informações técnicas serão inseridos pela equipe responsável pela publicação.",
       "reservedNote": "Este espaço foi mantido intencionalmente sem preenchimento para evitar a inclusão de dados editoriais não validados.",
@@ -88,7 +90,9 @@ window.EDITORIAL_DATA = {
         "Uma contribuição essencial destas páginas está em não apresentar uma história concluída. Os primeiros resultados convivem com limites, perguntas e escolhas que ainda precisam amadurecer. Pesquisa, inovação e avaliação contínua são parte do compromisso de seguir aprendendo. Uma organização educacional coerente com seu propósito reconhece o que ainda não sabe e cria condições para aprender, desaprender e construir novamente.",
         "Educação é uma das formas mais potentes de ampliar futuros. E futuros melhores não são produzidos apenas por grandes declarações: começam nas decisões que tomamos hoje, na qualidade das relações que construímos e na capacidade de transformar propósito em prática. Ao registrar o início da Ciência da Felicidade no Ecossistema Ânima, este livro documenta uma escolha coletiva: compreender que qualidade acadêmica e desenvolvimento humano podem — e devem — caminhar juntos.",
         "Que esta obra seja memória e convite. Memória das pessoas que tiveram a coragem de começar; convite para que estudantes, educadores, pesquisadores e lideranças continuem fazendo perguntas, produzindo evidências e cocriando uma educação na qual aprender também possa significar pertencer, encontrar sentido e florescer."
-      ]
+      ],
+      "coverWidth": 1365,
+      "coverHeight": 2048
     },
     "taxonomia": {
       "id": "taxonomia",

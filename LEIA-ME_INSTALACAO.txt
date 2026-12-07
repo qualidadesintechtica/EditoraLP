@@ -19,6 +19,10 @@ ARQUIVOS
 - assets/: capa enviada, fontes locais, licença e ícone.
 
 ALTERAÇÕES INCLUÍDAS
+- Capa final de Educação que Floresce na abertura, no catálogo e nos detalhes.
+- Quatro organizadores incluídos, conforme os créditos confirmados.
+- Editora-chefe: Prof.ª Ivonete Steinbach Garcia; ORCID 0009-0002-2819-0187.
+- Frase lateral do catálogo removida e título ajustado à largura disponível.
 - Abertura com Educação que Floresce e Taxonomia da Neuroaprendizagem.
 - Livros da abertura clicáveis: abrem os mesmos detalhes do catálogo.
 - Taxonomia mantém o estudo de capa identificado até a entrega da capa definitiva.
@@ -57,3 +61,8 @@ EDIÇÃO
 Altere os textos principais em index.html e os dados das obras em
 dados-editoriais.js. Preserve ids, classes e atributos usados pelo JavaScript.
 Ao redistribuir as fontes, mantenha assets/FONT-LICENSE.txt junto aos arquivos.
+
+OBSERVAÇÃO SOBRE OS COMENTÁRIOS RECEBIDOS
+A seção de formatos de publicação foi mantida: o comentário enviado questiona
+sua utilidade, sem solicitar expressamente a exclusão. Identidade visual,
+fontes padronizadas, animações e ordem das seções já estavam aplicadas.

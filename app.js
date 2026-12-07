@@ -16,7 +16,7 @@ document.getElementById('year').textContent = String(new Date().getFullYear());
 const chief = data.chief;
 document.getElementById('chief-name').textContent = chief.name || 'Editoria-chefe';
 document.getElementById('chief-bio').textContent = chief.bio || 'Apresentação acadêmica e profissional em atualização.';
-document.getElementById('chief-links').replaceChildren(externalLink('Currículo Lattes', chief.lattes) || node('span', 'Currículo Lattes: em atualização'), externalLink('ORCID', chief.orcid) || node('span', 'ORCID: em atualização'));
+document.getElementById('chief-links').replaceChildren(externalLink('Currículo Lattes', chief.lattes) || node('span', 'Currículo Lattes: em atualização'), externalLink(chief.orcid ? `ORCID: ${chief.orcid.split('/').filter(Boolean).pop()}` : 'ORCID', chief.orcid) || node('span', 'ORCID: em atualização'));
 document.getElementById('chief-pending').textContent = chief.fullNameConfirmed ? '' : 'Nome completo em atualização.';
 document.getElementById('council-members').replaceChildren(...data.council.map(member => { const li = node('li', member.name); const link = externalLink('Currículo Lattes', member.lattes); if (link) li.append(link); return li; }));
 document.getElementById('council-pending').textContent = data.council.length ? '' : 'Nomes completos dos integrantes e links do Currículo Lattes em atualização.';
@@ -49,7 +49,7 @@ function showWork(id) {
   const book = data.books[id]; if (!book) return;
   const content = document.getElementById('work-content');
   const intro = node('div', undefined, book.cover ? 'work-title-grid' : 'work-intro');
-  if (book.cover) { const cover = node('img', undefined, 'work-cover'); cover.src = book.cover; cover.alt = `Capa de ${book.title}`; cover.width = 968; cover.height = 1451; intro.append(cover); }
+  if (book.cover) { const cover = node('img', undefined, 'work-cover'); cover.src = book.cover; cover.alt = `Capa de ${book.title}`; cover.width = book.coverWidth || 968; cover.height = book.coverHeight || 1451; intro.append(cover); }
   const metadata = node('div'); const title = node('h2', book.title); title.id = 'dialog-title'; metadata.append(title);
   if (book.subtitle) metadata.append(node('p', book.subtitle, 'work-subtitle'));
   if (book.organizers.length) { const organizers = node('div', undefined, 'work-organizers'); organizers.append(node('strong', 'Organizadores')); book.organizers.forEach(name => organizers.append(node('p', typeof name === 'string' ? name : name.name))); metadata.append(organizers); }

@@ -268,3 +268,8 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
  .hero-production .art-caption{bottom:0;right:0}
 }
 @media(max-width:360px){.hero-art.hero-production{margin-bottom:-145px}}
+
+/* Cabeçalho do catálogo sem o texto lateral, com título em toda a largura. */
+.projects .section-heading-wide{display:block}
+.projects .section-heading-wide>div{width:100%}
+.projects .section-heading-wide h2{max-width:1100px;text-wrap:balance}
