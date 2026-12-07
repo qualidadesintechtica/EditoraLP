@@ -46,3 +46,225 @@ em,i,cite,dfn,var{font-style:normal}
 
 /* Linhas editoriais apresentadas antes das categorias e dos livros. */
 .projects #linhas-editoriais{margin-top:0;margin-bottom:60px;padding-top:0;border-top:0}
+
+/* Obras da esteira na abertura, com capas clicáveis. */
+.hero-production .book{border:0;padding:0;background:transparent;text-align:left;transition:transform .4s ease,filter .4s ease}
+.hero-production .book-face{width:100%;height:100%}
+.hero-production .hero-floresce{width:250px;height:375px}
+.hero-floresce .book-face{padding:0;background:#faf6e9}
+.hero-book-cover{display:block;width:100%;height:100%;object-fit:contain}
+.hero-production .hero-taxonomia .book-face{background:#323345;color:#edf0d2}
+.hero-production .hero-taxonomia-title{font-size:1.8rem;line-height:1.15;letter-spacing:-.025em;margin-top:32px}
+.hero-taxonomia-title>span{display:block;font-size:1.55rem}
+.hero-taxonomia .book-kicker{font-size:.75rem;letter-spacing:.12em}
+.hero-taxonomia .book-imprint{font-size:.625rem;letter-spacing:.03em;z-index:1}
+.hero-production .book-front:is(:hover,:focus-visible){transform:rotate(-6deg) rotateY(-10deg) translateY(-6px)}
+.hero-production .book-back:is(:hover,:focus-visible){transform:rotate(9deg) rotateY(-10deg) translateY(-6px);z-index:4}
+.hero-production .book:focus-visible{outline:3px solid var(--lime);outline-offset:9px}
+.hero-production .art-caption{pointer-events:none}
+.hero-production .art-caption>span{font-size:.75rem;letter-spacing:.08em}
+.hero-production .art-caption small{font-size:.75rem;letter-spacing:.01em}
+@media(prefers-reduced-motion:reduce){.hero-production .book{transition:none}}
+
+/* Identidade visual importada do pacote Ânima fornecido pela equipe. */
+:root{--roxo:#5B2D82;--roxo-escuro:#3F1F5E;--magenta:#B51E84;--rosa:#E84683;--laranja:#F58220;--verde-agua:#00B4AA;--agua-claro:#7FD6D8;--logo-agua:#55C3C6;--gradiente:linear-gradient(120deg,#B51E84 0%,#E84683 50%,#F58220 100%);--ink:#2B1A3D;--paper:#FBF8FC;--lime:var(--agua-claro);--pink:var(--rosa);--muted:#655A75;--line:#E7DCEC}
+/* ===================== Identidade Ânima ===================== */
+body{font-size:17px;line-height:1.6}
+h1,h2{font-weight:700;letter-spacing:-.02em;line-height:1.02;color:var(--roxo)}
+h3{font-family:var(--sans);font-weight:700;letter-spacing:0;color:var(--roxo)}
+em{font-style:normal;color:var(--magenta)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--magenta);outline-offset:4px}
+
+/* Botões arredondados em magenta */
+.button{border-radius:999px;padding:15px 26px;gap:18px;font-size:15px}
+.button-lime,.button-dark{background:var(--magenta);color:#fff}
+.button-lime:hover,.button-dark:hover{background:#951669}
+.hero .button-lime,.contact .button-lime{background:#fff;color:var(--magenta)}
+.hero .button-lime:hover,.contact .button-lime:hover{background:#FCE7F2}
+
+/* Cabeçalho claro com a logo da editora e a faixa em gradiente */
+.header{background:#fff;color:var(--ink);height:88px;position:sticky;top:0;z-index:30;box-shadow:0 1px 0 var(--line)}
+.header:after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:4px;background:var(--gradiente)}
+.nav-bar{border-bottom:0}
+.brand-logo{display:block;width:188px;height:auto}
+.header nav{font-size:15px;font-weight:700}
+.header nav>a:hover{color:var(--magenta)}
+.nav-contact{border-left:0;padding:11px 20px;border-radius:999px;background:var(--magenta);color:#fff}
+.header nav>a.nav-contact:hover{color:#fff;background:#951669}
+html{scroll-padding-top:110px}
+
+/* Rótulos de seção: faixa com barras do guia, sem caixa-alta */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:14px;letter-spacing:0;font-weight:700;color:#fff;margin-bottom:24px;padding:6px 18px 6px 0;border-radius:0 999px 999px 0;background:linear-gradient(90deg,#B51E84,#E84683) right center/calc(100% - 24px) 100% no-repeat}
+.eyebrow:before{content:'';width:16px;align-self:stretch;margin:-6px 0;background:repeating-linear-gradient(90deg,var(--magenta) 0 2px,transparent 2px 4px)}
+.eyebrow.dark{color:#fff}
+.section-number{color:#fff;opacity:.8;letter-spacing:0;font-weight:700}
+.hero .eyebrow,.contact .eyebrow{background:linear-gradient(90deg,#00B4AA,#42B4E4) right center/calc(100% - 24px) 100% no-repeat;color:#fff}
+.hero .eyebrow:before,.contact .eyebrow:before{background:repeating-linear-gradient(90deg,var(--agua-claro) 0 2px,transparent 2px 4px)}
+.manifesto .eyebrow{display:inline-flex;margin:20px 0 24px;color:#fff}
+
+/* Hero roxo, com os livros na paleta Ânima */
+.hero{background:radial-gradient(circle at 78% 30%,#B51E8455,transparent 42%),linear-gradient(135deg,#5B2D82 0%,#3F1F5E 100%);color:#fff}
+.hero h1{color:#fff;font-size:clamp(64px,7.2vw,106px);line-height:1}
+.hero h1 em{color:var(--agua-claro)}
+.hero-description{color:#EDE3F4;font-size:18px;max-width:420px}
+.text-link{border-bottom-color:#D8CAE0;font-weight:700}
+.text-link:hover{color:var(--magenta)}
+.text-link.light{color:#fff;border-color:#ffffff70}
+.text-link.light:hover{color:var(--agua-claro)}
+.art-orbit{border-color:#ffffff30}
+.art-orbit:after{background:var(--agua-claro)}
+.art-number{color:#D8CAE0;font-size:12px}
+.book-back .book-face{background:var(--gradiente);color:#fff}
+.book-front .book-face{background:var(--verde-agua);color:#fff}
+.book-front .front-title i,.back-title i{font-style:normal}
+.back-title,.front-title{font-weight:700;letter-spacing:-.02em;line-height:1}
+.back-title{font-size:38px}.front-title{font-size:40px}
+.cover-lines,.cover-lines span{border-color:#ffffff80}
+.book-front .book-imprint{font:400 20px/1 var(--sans);letter-spacing:-.02em}
+.book-front .book-imprint b{font-weight:700}
+.art-caption{color:#fff;font-size:12px;letter-spacing:.02em}
+.art-caption small{color:#D8CAE0;font-size:12px}
+.hero-bottom{color:#E0D4EA;font-size:14px;border-top-color:#ffffff26}
+.hero-bottom>a{font-size:13px;letter-spacing:0;font-weight:700}
+.hero-bottom>a span{color:var(--agua-claro)}
+
+/* Faixa de temas no gradiente institucional */
+.topic-strip{background:var(--gradiente);color:#fff}
+.topic-strip span{font:700 22px var(--sans);letter-spacing:0}
+
+/* Seções claras */
+.lead{color:var(--ink)}
+.about-note{color:var(--roxo);font-weight:700}
+.about-note svg{color:var(--verde-agua)}
+.project-visual{border-radius:24px}
+.mini-book{border-radius:2px 8px 8px 2px}
+.mini-book strong{font-weight:700;letter-spacing:-.02em;line-height:1}
+.mini-book strong i{font-style:normal}
+.neuro-book{color:#fff}
+.visual-disclaimer{font-size:12px}
+.round-arrow{background:#fff;border-color:#fff;color:var(--magenta)}
+.project-visual:hover .round-arrow{background:var(--magenta);color:#fff}
+.category{font-size:13px;letter-spacing:0;color:var(--magenta)}
+.project-meta h3{font-size:26px;font-weight:700}
+.project-meta .text-link{color:var(--roxo)}
+.manifesto h2{font-size:clamp(38px,4.4vw,62px);line-height:1.1}
+.asterisk{color:var(--verde-agua)}
+.manifesto-signature{display:block;margin:30px auto 0;width:150px;height:auto}
+.author-step>span{font:700 22px/1 var(--sans);font-style:normal;color:#fff;background:var(--magenta);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.author-step:nth-child(2)>span{background:var(--rosa)}.author-step:nth-child(3)>span{background:var(--laranja)}
+.author-step h3{font-size:21px;font-weight:700}
+.author-step p{font-size:15px}
+.steps-note{font-size:13px}
+summary{font-weight:700;font-size:17px}
+summary>span{color:var(--magenta);font-size:28px}
+details[open] summary{color:var(--magenta)}
+details>p{font-size:15px}
+
+/* Contato */
+.contact{background:linear-gradient(135deg,#5B2D82 0%,#3F1F5E 100%);color:#fff}
+.contact h2{color:#fff}
+.contact h2 em{color:var(--agua-claro)}
+.contact-copy>p:not(.eyebrow):not(.copy-status){color:#EDE3F4;font-size:16px}
+.contact-email{font-size:16px;font-weight:700;border-bottom-color:#ffffff70}
+.copy-email{font-size:13px;letter-spacing:0;color:#D8CAE0}
+.copy-status,.form-status{font-size:13px;color:var(--agua-claro)}
+.contact-form{background:#fff;color:var(--ink);border:0;border-radius:24px;padding:34px;position:relative;overflow:hidden}
+.contact-form:before{content:'';position:absolute;inset:0 0 auto 0;height:6px;background:var(--gradiente)}
+.form-title h3{font-size:30px;font-weight:700}
+.form-title>span{font-size:13px;letter-spacing:0;font-weight:700;color:var(--verde-agua)}
+label{font-size:14px;font-weight:700;color:var(--ink)}
+input,textarea,select{border:1px solid #D8CAE0;border-radius:12px;background:#fff;color:var(--ink);padding:10px 14px;font-size:15px}
+input::placeholder,textarea::placeholder{color:#8E83A0}
+select{color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--magenta)}
+.form-note{color:var(--muted);font-size:13px}
+.form-status{color:#00807A}.form-status a{color:var(--magenta)}
+.contact .form-submit{background:var(--magenta);color:#fff;justify-content:center}
+.contact .form-submit:hover{background:#951669}
+
+/* Rodapé */
+footer{color:#E0D4EA}
+.footer-top>span{font:700 22px var(--sans);font-style:normal;color:#fff}
+.back-top{font-size:14px;font-weight:700}
+.footer-bottom{font-size:13px;color:#D8CAE0;border-top-color:#ffffff22}
+.privacy-link{font-size:13px;text-decoration:underline}
+.privacy-link:hover,.back-top:hover{color:var(--agua-claro)}
+.eco{display:inline-flex;align-items:center;gap:12px}
+.eco-seal{display:inline-grid;place-items:center;line-height:1;color:#fff;padding:9px 13px;background:var(--gradiente);border-radius:48% 52% 42% 58%/55% 45% 55% 45%;font:700 15px var(--sans)}
+.eco-seal small{font-size:9px;font-weight:700}
+
+/* Janelas */
+dialog{border-radius:24px;border-top:6px solid var(--magenta)}
+dialog h2{font-size:38px}
+dialog .eyebrow{margin-bottom:18px}
+.dialog-note{border-radius:12px;font-size:14px}
+
+@media(max-width:800px){.brand-logo{width:160px}.header nav{gap:18px}.header nav>a{font-size:13px}.nav-contact{padding:9px 14px}.hero-description{font-size:16px}}
+@media(max-width:640px){
+ html{scroll-padding-top:90px}
+ .header{height:76px}.brand-logo{width:150px}
+ .menu-toggle{border-color:#D8CAE0;border-radius:12px}.menu-toggle span{background:var(--roxo)}
+ .header nav{top:76px;background:#fff;border-bottom:1px solid var(--line)}
+ .header nav>a{font-size:17px}
+ .header nav .nav-contact{color:#fff;border-top:0;margin-top:12px;padding:14px 22px;width:auto}
+ .hero h1{font-size:clamp(56px,15vw,84px)}
+ .eyebrow{font-size:13px}
+ .hero-bottom>span{font-size:13px}.hero-bottom>a{font-size:12px}
+ .topic-strip span{font-size:16px}
+ .category{font-size:12px}.form-title>span{font-size:12px}.form-note{font-size:13px}.steps-note{font-size:12px}
+ .footer-bottom{font-size:12px}.privacy-link{font-size:12px}
+ .contact-form{padding:28px 22px}
+}
+.manifesto .asterisk{display:block}
+@media(max-width:640px){.art-caption{bottom:-118px;right:0}.art-caption span{font-size:15px}.art-caption small{font-size:15px}.hero-art{margin-bottom:-30px}}
+.form-title h3{line-height:1.1}
+@media(max-width:640px){.form-title{flex-direction:column;align-items:flex-start;gap:4px}}
+
+/* Adaptação da marca aos conteúdos já aprovados do projeto principal. */
+.header .brand-partner{color:var(--roxo);border-color:var(--line)}
+footer{background:var(--roxo-escuro)}
+.footer-top .brand-logo{width:170px}
+.manifesto{background:#F3EDF7}
+.manifesto-signature{width:188px}
+.hero-production .hero-taxonomia .book-face,.neuro-book{background:linear-gradient(135deg,var(--roxo),var(--roxo-escuro));color:#fff}
+.hero-production .hero-taxonomia-title{font-size:1.8rem;line-height:1.15;font-weight:700}
+.hero-production .hero-floresce .book-face{padding:0;background:#faf6e9}
+.hero-production .hero-floresce .hero-book-cover{object-fit:contain}
+.hero-production .hero-taxonomia .book-imprint{font-size:.625rem;line-height:1.4}
+.hero-production .art-caption>span{font-size:.75rem}
+.hero-production .art-caption small{font-size:.75rem}
+.dna-grid article{border-top-color:var(--magenta)}
+.dna-grid article:nth-child(2){border-color:var(--verde-agua)}
+.dna-grid article:nth-child(3){border-color:var(--laranja)}
+.block-title,.dna-grid h4,.governance-grid h4,.editorial-lines h4,.publication-formats h4,.category-empty h4{color:var(--roxo)}
+.about-copy h3{color:var(--roxo)}
+.profile-links a,#council-members a{color:var(--magenta)}
+.catalog-tabs button{border-color:var(--line);border-radius:14px}
+.catalog-tabs button[aria-selected=true]{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.catalog-tabs button[aria-selected=true] span{color:#fff}
+.category-empty{border-radius:20px;background:#F3EDF7}
+.publication-formats{border-top-color:var(--verde-agua)}
+.format-list li{background:#DDF6F6;color:var(--roxo);border-radius:999px}
+#quem-somos>p{font-family:var(--sans);font-size:1rem;font-weight:400;font-style:normal;line-height:1.85;color:var(--muted);letter-spacing:normal}
+label,input,textarea,select{font-family:var(--sans)}
+input,textarea,select{font-size:1rem}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%235B2D82' stroke-width='1.8'/%3E%3C/svg%3E")}
+.dialog-bar{background:var(--paper);border-bottom-color:var(--line)}
+.work-dialog .dialog-close{border-radius:10px;border-color:var(--line);color:var(--roxo)}
+:where(html,body,body *,body *::before,body *::after){font-family:var(--sans)}
+@media(max-width:640px){.header .brand-logo{width:145px}.brand-partner{font-size:.8125rem;padding-left:10px;margin-left:0}.header .brand{gap:7px}.hero-production .art-caption{bottom:-105px}.topic-strip .container{row-gap:12px}.topic-strip i{color:#fff}.footer-top .brand-logo{width:145px}}
+@media(max-width:380px){.header .brand-logo{width:125px}.header .brand-partner{font-size:.75rem}.header .brand{gap:5px}}
+
+/* Capas legíveis também em tablets e celulares. */
+.topic-strip i{color:#fff}
+@media(max-width:1100px){
+ .hero-production .hero-floresce{width:220px;height:330px;top:195px;left:0}
+ .hero-production .hero-taxonomia{width:225px;height:318px;right:0;top:15px}
+ .hero-production .hero-taxonomia-title{font-size:1.65rem}
+ .hero-production .hero-taxonomia-title>span{font-size:1.4rem}
+}
+@media(max-width:640px){
+ .hero-art.hero-production{height:580px;margin-bottom:-100px}
+ .hero-production .art-caption{bottom:0;right:0}
+}
+@media(max-width:360px){.hero-art.hero-production{margin-bottom:-145px}}

@@ -1,5 +1,5 @@
 EDITORA SINTECHTICA — LANDING PAGE ATUALIZADA
-Atualização: 04/12/2026
+Atualização: 07/12/2026
 
 COMO ABRIR E PUBLICAR
 1. Extraia o ZIP. O conteúdo está dentro da pasta EditoraLP.
@@ -19,8 +19,15 @@ ARQUIVOS
 - assets/: capa enviada, fontes locais, licença e ícone.
 
 ALTERAÇÕES INCLUÍDAS
+- Abertura com Educação que Floresce e Taxonomia da Neuroaprendizagem.
+- Livros da abertura clicáveis: abrem os mesmos detalhes do catálogo.
+- Taxonomia mantém o estudo de capa identificado até a entrega da capa definitiva.
 - Seção O que publicamos movida para antes das categorias e dos livros.
-- Identidade visual da versão anexada preservada: roxo, creme, verde e rosa.
+- Identidade visual do pacote Editora_Sintechtica_Landing_Page_Anima aplicada.
+- Logos originais da editora, cabeçalho claro e gradiente institucional.
+- Paleta: roxo #5B2D82, magenta #B51E84, rosa #E84683, laranja #F58220
+  e verde-água #00B4AA. Fundo claro #FBF8FC.
+- Nunito Sans mantida como família única dos textos, inclusive títulos.
 - Todos os textos, menus, botões, formulários e janelas usam Nunito Sans.
 - Parágrafos de Quem somos com o mesmo tamanho, cor, peso e espaçamento.
 - Capa de Educação que Floresce com o mesmo efeito de livro e animação da Taxonomia.
