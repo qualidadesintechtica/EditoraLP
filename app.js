@@ -18,7 +18,13 @@ document.getElementById('chief-name').textContent = chief.name || 'Editoria-chef
 document.getElementById('chief-bio').textContent = chief.bio || 'Apresentação acadêmica e profissional em atualização.';
 document.getElementById('chief-links').replaceChildren(externalLink('Currículo Lattes', chief.lattes) || node('span', 'Currículo Lattes: em atualização'), externalLink(chief.orcid ? `ORCID: ${chief.orcid.split('/').filter(Boolean).pop()}` : 'ORCID', chief.orcid) || node('span', 'ORCID: em atualização'));
 document.getElementById('chief-pending').textContent = chief.fullNameConfirmed ? '' : 'Nome completo em atualização.';
-document.getElementById('council-members').replaceChildren(...data.council.map(member => { const li = node('li', member.name); const link = externalLink('Currículo Lattes', member.lattes); if (link) li.append(link); return li; }));
+document.getElementById('council-members').replaceChildren(...data.council.map(member => {
+  const li = node('li'); li.append(node('strong', member.name, 'council-member-name'));
+  const links = node('div', undefined, 'council-member-links');
+  const lattes = externalLink('Currículo Lattes', member.lattes); if (lattes) links.append(lattes);
+  const orcid = externalLink(member.orcid ? `ORCID: ${member.orcid.split('/').filter(Boolean).pop()}` : 'ORCID', member.orcid); if (orcid) links.append(orcid);
+  li.append(links); return li;
+}));
 document.getElementById('council-pending').textContent = data.council.length ? '' : 'Nomes completos dos integrantes e links do Currículo Lattes em atualização.';
 document.getElementById('footer-cnpj').textContent = `CNPJ: ${data.registration.cnpj || 'em atualização'}`;
 const tabs = [...document.querySelectorAll('[role="tab"][data-category]')];

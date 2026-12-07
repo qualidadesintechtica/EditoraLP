@@ -1,4 +1,4 @@
-/* Conteúdo editorial e apresentação do livro fornecidos pela equipe. */
+/* Conteúdo editorial e currículos fornecidos pela equipe. */
 window.EDITORIAL_DATA = {
   "brand": {
     "name": "Editora Sintechtica",
@@ -15,10 +15,51 @@ window.EDITORIAL_DATA = {
     "name": "Prof.ª Ivonete Steinbach Garcia",
     "fullNameConfirmed": true,
     "bio": null,
-    "lattes": null,
+    "lattes": "http://lattes.cnpq.br/1019515549542348",
     "orcid": "https://orcid.org/0009-0002-2819-0187"
   },
-  "council": [],
+  "council": [
+    {
+      "name": "Bruno Henrique de Macedo Machado",
+      "lattes": "http://lattes.cnpq.br/1223943192725305",
+      "orcid": null
+    },
+    {
+      "name": "Elisângela Dias Menezes",
+      "lattes": "http://lattes.cnpq.br/0846201627321941",
+      "orcid": null
+    },
+    {
+      "name": "Janes Fidélis Tomelin",
+      "lattes": "http://lattes.cnpq.br/6224560832388863",
+      "orcid": null
+    },
+    {
+      "name": "Mauri Luiz Heerdt",
+      "lattes": "http://lattes.cnpq.br/0915929163819232",
+      "orcid": null
+    },
+    {
+      "name": "Patrícia da Silva Meneghel",
+      "lattes": "http://lattes.cnpq.br/2326896048831343",
+      "orcid": null
+    },
+    {
+      "name": "Rafael Mariano de Bitencourt",
+      "lattes": "http://lattes.cnpq.br/1024992657913437",
+      "orcid": "https://orcid.org/0000-0003-4694-3808"
+    },
+    {
+      "name": "Renan Pícolo Salvador",
+      "lattes": "http://lattes.cnpq.br/4817822258198328",
+      "orcid": "https://orcid.org/0000-0002-1590-231X"
+    },
+    {
+      "name": "Samantha de Oliveira Borges",
+      "lattes": "http://lattes.cnpq.br/3992791677044673",
+      "orcid": null
+    }
+  ],
   "registration": {
     "cnpj": null,
     "cblConfirmed": true,

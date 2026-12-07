@@ -19,6 +19,11 @@ ARQUIVOS
 - assets/: capa enviada, fontes locais, licença e ícone.
 
 ALTERAÇÕES INCLUÍDAS
+- Nove nomes e links do Lattes extraídos dos currículos fornecidos.
+- Lattes da editora-chefe preenchido; ORCID já informado preservado.
+- Oito integrantes incluídos no Conselho Editorial.
+- ORCID de Rafael Mariano de Bitencourt e Renan Pícolo Salvador incluídos.
+- Relacao_Curriculos.csv reúne os nomes, links e a origem dos ORCIDs.
 - Capa final de Educação que Floresce na abertura, no catálogo e nos detalhes.
 - Quatro organizadores incluídos, conforme os créditos confirmados.
 - Editora-chefe: Prof.ª Ivonete Steinbach Garcia; ORCID 0009-0002-2819-0187.
