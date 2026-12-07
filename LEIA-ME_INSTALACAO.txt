@@ -19,6 +19,8 @@ ARQUIVOS
 - assets/: capa enviada, fontes locais, licença e ícone.
 
 ALTERAÇÕES INCLUÍDAS
+- Campo Sobre o que quer conversar corrigido: seta única à direita,
+  sem repetição e com espaço reservado para não sobrepor o texto.
 - Nove nomes e links do Lattes extraídos dos currículos fornecidos.
 - Lattes da editora-chefe preenchido; ORCID já informado preservado.
 - Oito integrantes incluídos no Conselho Editorial.
