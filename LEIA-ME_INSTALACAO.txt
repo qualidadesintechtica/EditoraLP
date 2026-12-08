@@ -19,6 +19,10 @@ ARQUIVOS
 - assets/: capa enviada, fontes locais, licença e ícone.
 
 ALTERAÇÕES INCLUÍDAS
+- Botão Apresente sua proposta removido da seção Para autores.
+- Bloco de formatos de publicação removido, incluindo EPUB, PDF e Impresso.
+- Logo enviada do Ecossistema Ânima ao lado da Sintechtica no cabeçalho,
+  no manifesto e no rodapé, com proporções preservadas.
 - Campo Sobre o que quer conversar corrigido: seta única à direita,
   sem repetição e com espaço reservado para não sobrepor o texto.
 - Nove nomes e links do Lattes extraídos dos currículos fornecidos.
@@ -69,7 +73,4 @@ Altere os textos principais em index.html e os dados das obras em
 dados-editoriais.js. Preserve ids, classes e atributos usados pelo JavaScript.
 Ao redistribuir as fontes, mantenha assets/FONT-LICENSE.txt junto aos arquivos.
 
-OBSERVAÇÃO SOBRE OS COMENTÁRIOS RECEBIDOS
-A seção de formatos de publicação foi mantida: o comentário enviado questiona
-sua utilidade, sem solicitar expressamente a exclusão. Identidade visual,
-fontes padronizadas, animações e ordem das seções já estavam aplicadas.
+Identidade visual, fontes padronizadas, animações e ordem das seções preservadas.
