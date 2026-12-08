@@ -1,5 +1,5 @@
 EDITORA SINTECHTICA — LANDING PAGE ATUALIZADA
-Atualização: 07/12/2026
+Atualização: 08/12/2026
 
 COMO ABRIR E PUBLICAR
 1. Extraia o ZIP. O conteúdo está dentro da pasta EditoraLP.
@@ -19,6 +19,7 @@ ARQUIVOS
 - assets/: capa enviada, fontes locais, licença e ícone.
 
 ALTERAÇÕES INCLUÍDAS
+- Rótulo da seção e link de navegação alterados para Entre em contato.
 - Botão Apresente sua proposta removido da seção Para autores.
 - Bloco de formatos de publicação removido, incluindo EPUB, PDF e Impresso.
 - Logo enviada do Ecossistema Ânima ao lado da Sintechtica no cabeçalho,
