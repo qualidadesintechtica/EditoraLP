@@ -19,6 +19,8 @@ ARQUIVOS
 - assets/: capa enviada, fontes locais, licença e ícone.
 
 ALTERAÇÕES INCLUÍDAS
+- Título e textos introdutórios do bloco de contato substituídos por
+  Entre em contato, mantendo o e-mail e o formulário.
 - Rótulo da seção e link de navegação alterados para Entre em contato.
 - Botão Apresente sua proposta removido da seção Para autores.
 - Bloco de formatos de publicação removido, incluindo EPUB, PDF e Impresso.
